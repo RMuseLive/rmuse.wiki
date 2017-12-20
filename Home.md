@@ -1,85 +1,63 @@
 RMuse API Endpoints:
 
 # Login
-<dl>
-  <dt>URL</dt>
-  <dd>https://rmuse.live/api/1/login</dd>
-  <dt>POST</dt>
-  <dd>
-    Submitting a POST request to api/1/login will authenticate the user and return a JWT token. The following JSON 
-    payload is expected (*bold* fields are required):
+URL: https://rmuse.live/api/1/login
 
-    <dl>      
-      <dt>*username*</dt>
-      <dd>
-        The username that was selected by this user when they signed up. This username will be used for the user's
-        main profile page. So, if a user signs up with the username "meow", then navigating to https://rmuse.live/meow 
-        will land you at their profile.
-      </dd>
+## POST
+Submitting a POST request to api/1/login will authenticate the user and return a JWT token. The following JSON 
+payload is expected (**bold** fields are required):
 
-      <dt>*email*</dt>
-      <dd>The email to be used for this account.</dd>
+ - **email**:
 
-      <dt>*password*</dt>
-      <dd>
-        The password to be used for this account. WARNING: the backend will happily set whatever is given in this
-        field as the user's password. It is up to the frontend clients to validate password entries!
-      </dd>
-    </dl>
+   The email associated with this account.
 
-    When a POST request is submitted and the user is successfully authenticated, the backend will return HTTP STATUS 
-    200 and a JSON payload with the following fields:
+- **password**:
+  
+   The user's password.
+    
 
-    <dl>
-      <dt>token</dt>
-      <dd>
-        The authentication token required for all subsequent requests to the backend. The token is valid for one week 
-        from the time it is created.
-      </dd>
-    </dl>
+When a POST request is submitted and the user is successfully authenticated, the backend will return HTTP STATUS 
+200 and a JSON payload with the following fields:
 
-    If the authentication fails, the backend will return HTTP STATUS 422 and a JSON payload with a single "error" 
-    field (which will say "invalid email/password", there won't be any variation to this, so if you see HTTP 422, you 
-    can just ignore the payload).
-  </dd>
-</dl>
+- token:
+  
+  The authentication token required for all subsequent requests to the backend. The token is valid for one week 
+  from the time it is created.
+  
+If the authentication fails, the backend will return HTTP STATUS 422 and a JSON payload with a single "error" 
+field (which will say "invalid email/password", there won't be any variation to this, so if you see HTTP 422, you 
+can just ignore the payload).
 
 # User Operations
-<dl>
-  <dt>URL</dt>
-  <dd>https://rmuse.live/api/1/user</dd>
-  <dt>POST</dt>
-  <dd>
-    Submitting a POST request to api/1/user will attempt to add the user to the database and then return a JWT token.
-    A JSON payload with the following fields is expected:
+URL: https://rmuse.live/api/1/user</dd>
 
-    <dl>
-      <dt>username</dt>
-      <dd>
-        
-      </dt>
+## POST
+Submitting a POST request to api/1/user will attempt to add the user to the database and then return a JWT token.
+A JSON payload with the following fields is expected:
 
-      <dt>email</dt>
-      <dd>The user's email. This field is required.</dd>
+ - **username**:
 
-      <dt>password</dt>
-      <dd>The user's password. This field is required.</dd>
-    </dl>
+   The username that was selected by this user when they signed up. This username will be used for the user's
+   main profile page. So, if a user signs up with the username "meow", then navigating to https://rmuse.live/meow 
+   will land you at their profile.
 
-    When a POST request is submitted and the user is successfully created the backend will return HTTP STATUS 200
-    and a JSON payload with the following fields:
+ - **email**:
 
-    <dl>
-      <dt>token</dt>
-      <dd>
-        The authentication token required for all subsequent requests to the backend. The token is valid for one week 
-        from the time it is created.
-      </dd>
-      <dt>username</dt>
-      <dd>The username that was selected by this user when they signed up.</dd>
-    </dl>
+   The email to be used for this account.
 
-    If creating the user fails, the backend will return HTTP STATUS 422 and a JSON payload with which parts of the
-    process failed.
-  </dd>
-</dl>
+ - **password**:
+  
+   The password to be used for this account. WARNING: the backend will happily set whatever is given in this
+   field as the user's password. It is up to the frontend clients to validate password entries!
+
+When a POST request is submitted and the user is successfully created the backend will return HTTP STATUS 200
+and a JSON payload with the following fields:
+
+ - token:
+
+   The authentication token required for all subsequent requests to the backend. The token is valid for one week 
+   from the time it is created.
+  
+
+If creating the user fails, the backend will return HTTP STATUS 422 and a JSON payload with which parts of the
+process failed.
