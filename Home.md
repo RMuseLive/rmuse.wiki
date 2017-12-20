@@ -8,6 +8,7 @@ RMuse API Endpoints:
   <dd>
     Submitting a POST request to api/1/login will authenticate the user and return a JWT token. The following JSON 
     payload is expected (*bold* fields are required):
+
     <dl>      
       <dt>*username*</dt>
       <dd>
@@ -28,6 +29,7 @@ RMuse API Endpoints:
 
     When a POST request is submitted and the user is successfully authenticated, the backend will return HTTP STATUS 
     200 and a JSON payload with the following fields:
+
     <dl>
       <dt>token</dt>
       <dd>
@@ -50,6 +52,7 @@ RMuse API Endpoints:
   <dd>
     Submitting a POST request to api/1/user will attempt to add the user to the database and then return a JWT token.
     A JSON payload with the following fields is expected:
+
     <dl>
       <dt>username</dt>
       <dd>
@@ -65,6 +68,7 @@ RMuse API Endpoints:
 
     When a POST request is submitted and the user is successfully created the backend will return HTTP STATUS 200
     and a JSON payload with the following fields:
+
     <dl>
       <dt>token</dt>
       <dd>
