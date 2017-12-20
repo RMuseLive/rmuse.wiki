@@ -1,9 +1,9 @@
-RMuse API Endpoints:
+# RMuse API Endpoints:
 
-# Login
+## Login
 URL: https://rmuse.live/api/1/login
 
-## POST
+### POST
 Submitting a POST request to api/1/login will authenticate the user and return a JWT token. The following JSON 
 payload is expected (**bold** fields are required):
 
@@ -28,10 +28,10 @@ If the authentication fails, the backend will return HTTP STATUS 422 and a JSON 
 field (which will say "invalid email/password", there won't be any variation to this, so if you see HTTP 422, you 
 can just ignore the payload).
 
-# User Operations
-URL: https://rmuse.live/api/1/user</dd>
+## User Operations
+URL: https://rmuse.live/api/1/user
 
-## POST
+### POST
 Submitting a POST request to api/1/user will attempt to add the user to the database and then return a JWT token.
 A JSON payload with the following fields is expected:
 
