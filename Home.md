@@ -1,7 +1,9 @@
 # RMuse API Endpoints:
 
 There is a test user in the database. The login info is:
+
 meh@meow.com
+
 badpassword
 
 ## Login
